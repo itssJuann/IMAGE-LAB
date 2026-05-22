@@ -1,0 +1,7 @@
+outputs/
+presentation_assets/
+*.pptx
+artifact-build-manifest.json
+.DS_Store
+Thumbs.db
+node_modules/

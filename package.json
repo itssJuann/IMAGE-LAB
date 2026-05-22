@@ -1,0 +1,16 @@
+{
+  "name": "imagecode-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador web de transmisión de imágenes con corrección de errores Hamming(7,4).",
+  "scripts": {
+    "start": "python -m http.server 8088 --bind 127.0.0.1",
+    "serve": "python -m http.server 8088 --bind 127.0.0.1"
+  },
+  "keywords": [
+    "teoria-de-codigos",
+    "hamming",
+    "correccion-de-errores",
+    "simulador"
+  ]
+}

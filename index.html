@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ImageCode Lab | Teoría de Códigos</title>
+    <meta
+      name="description"
+      content="Simulador web de transmisión de imágenes con ruido binario y corrección de errores usando Hamming(7,4)."
+    />
+    <meta name="theme-color" content="#101114" />
+    <meta property="og:title" content="ImageCode Lab" />
+    <meta
+      property="og:description"
+      content="Aplicación web para demostrar Teoría de Códigos con imágenes, ruido y corrección Hamming(7,4)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./social-preview.svg" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Teoría de Códigos aplicada</p>
+          <h1>Simulador de transmisión de imágenes con corrección de errores</h1>
+          <p>
+            Codifica una imagen con Hamming(7,4), inyecta ruido binario y compara el
+            resultado recibido con y sin corrección automática.
+          </p>
+        </div>
+        <div class="status-panel" aria-label="Estado del sistema">
+          <span class="pulse"></span>
+          <div>
+            <strong id="systemState">Listo para transmitir</strong>
+            <small id="systemDetail">Carga una imagen o usa la muestra generada.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="control-panel">
+          <div class="panel-section">
+            <h2>Entrada</h2>
+            <label class="dropzone" for="imageInput">
+              <input id="imageInput" type="file" accept="image/*" />
+              <span class="drop-icon">+</span>
+              <strong>Cargar imagen</strong>
+            <small>PNG, JPG o WEBP. Se redimensiona a 192 px para simular rápido.</small>
+            </label>
+            <button id="sampleBtn" class="secondary-btn" type="button">Usar imagen de prueba</button>
+          </div>
+
+          <div class="panel-section">
+            <h2>Canal ruidoso</h2>
+            <label class="field">
+              <span>Modelo de ruido</span>
+              <select id="noiseMode">
+              <option value="random">Aleatorio bit a bit</option>
+              <option value="burst">Ráfagas de error</option>
+              <option value="mixed">Mixto</option>
+              </select>
+            </label>
+
+            <label class="slider-field">
+              <span>Probabilidad de error</span>
+              <strong><output id="noiseOutput">3.0%</output></strong>
+              <input id="noiseRate" type="range" min="0" max="18" step="0.5" value="3" />
+            </label>
+
+            <label class="slider-field">
+              <span>Intensidad de ráfaga</span>
+              <strong><output id="burstOutput">12</output></strong>
+              <input id="burstSize" type="range" min="4" max="48" step="1" value="12" />
+            </label>
+          </div>
+
+          <div class="panel-section">
+            <h2>Experimento</h2>
+            <button id="runBtn" class="primary-btn" type="button">Transmitir imagen</button>
+            <button id="resetBtn" class="ghost-btn" type="button">Restablecer</button>
+          </div>
+        </aside>
+
+        <section class="results">
+          <div class="canvas-grid">
+            <article class="image-card">
+              <div class="card-head">
+                <h2>Original</h2>
+                <span id="originalSize">192 x 192</span>
+              </div>
+              <canvas id="originalCanvas" width="192" height="192"></canvas>
+            </article>
+
+            <article class="image-card">
+              <div class="card-head">
+                <h2>Recibida sin corregir</h2>
+                <span id="rawBadge">Canal</span>
+              </div>
+              <canvas id="corruptCanvas" width="192" height="192"></canvas>
+            </article>
+
+            <article class="image-card">
+              <div class="card-head">
+                <h2>Reconstruida</h2>
+                <span id="correctedBadge">Hamming</span>
+              </div>
+              <canvas id="correctedCanvas" width="192" height="192"></canvas>
+            </article>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric">
+              <span>Bits transmitidos</span>
+              <strong id="bitsMetric">-</strong>
+            </article>
+            <article class="metric">
+              <span>Bits alterados</span>
+              <strong id="flipsMetric">-</strong>
+            </article>
+            <article class="metric">
+              <span>Errores corregidos</span>
+              <strong id="fixedMetric">-</strong>
+            </article>
+            <article class="metric">
+              <span>Error residual</span>
+              <strong id="residualMetric">-</strong>
+            </article>
+          </div>
+
+          <section class="analysis-panel">
+            <div>
+              <h2>Lectura técnica</h2>
+              <p id="analysisText">
+                La imagen se divide en bytes, cada byte en dos nibbles de 4 bits y cada
+                nibble se codifica como una palabra Hamming(7,4). El receptor calcula el
+                síndrome para corregir errores de un bit por bloque.
+              </p>
+            </div>
+            <div class="formula">
+              <span>Overhead</span>
+              <strong>75%</strong>
+              <small>4 bits de datos pasan a 7 bits codificados.</small>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
